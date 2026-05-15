@@ -1,0 +1,115 @@
+.navbar {
+  background-color: var(--secondary);
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--highlight);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.navbar-brand {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.navbar-brand:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+.brand-text {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  color: var(--highlight);
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+  transition: all 0.3s ease;
+}
+
+.navbar-brand:hover .brand-text {
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+  letter-spacing: 3px;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar-menu a {
+  color: var(--text);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+.navbar-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--highlight);
+  transition: width 0.3s ease;
+}
+
+.navbar-menu a:hover {
+  color: var(--highlight);
+  transform: translateY(-2px);
+}
+
+.navbar-menu a:hover::after {
+  width: 100%;
+}
+
+.navbar-auth {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.user-name {
+  color: var(--text-light);
+  margin-right: 0.5rem;
+}
+
+.logout-btn {
+  background-color: transparent;
+  border: 1px solid var(--highlight);
+  color: var(--highlight);
+}
+
+.logout-btn:hover {
+  background-color: var(--highlight);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    padding: 0 1rem;
+  }
+
+  .navbar-menu {
+    gap: 1rem;
+    order: 3;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .brand-text {
+    font-size: 0.9rem;
+  }
+}
